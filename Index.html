@@ -8,6 +8,8 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link href="css/styles.css" rel="stylesheet">
+    <link href="css/modules/reportes.css" rel="stylesheet">
+    <link href="css/modules/home-dashboard.css" rel="stylesheet">
     <link href="css/modules/panel-web.css" rel="stylesheet">
     <link href="css/modules/series-tiempo.css" rel="stylesheet">
     <link href="css/modules/editor-web.css" rel="stylesheet">
@@ -639,321 +641,14 @@
 </div>
 
 
-                    <!-- ========== PÁGINA DE INICIO (HOME) ========== -->
-                    <div id="home" class="app-view">
-
-                        <!-- Hero Section -->
-                        <div class="row mb-5">
-                            <div class="col-lg-8">
-                                <h1 class="display-4 fw-bold mb-3">
-                                    <i class="bi bi-graph-down me-2 text-primary"></i>
-                                    Sistema de Análisis de Series de Tiempo
-                                </h1>
-                                <p class="lead text-muted mb-4">
-                                    Plataforma integral para la captura, análisis y gestión de datos financieros y
-                                    operativos,
-                                    con capacidad de aplicar reglas de negocio inteligentes y generar reportes
-                                    automatizados.
-                                </p>
-
-                                <div class="d-flex gap-3">
-                                    <button class="btn btn-primary btn-lg" id="btnCargarDatosHome">
-                                        <i class="bi bi-upload me-2"></i> Cargar Datos
-                                    </button>
-                                    <button class="btn btn-outline-secondary btn-lg" id="btnAnalizarSeriesHome">
-                                        <i class="bi bi-graph-up me-2"></i> Analizar Series
-                                    </button>
-                                </div>
-
-                            </div>
-                            <div class="col-lg-4 d-flex align-items-center">
-                                <div class="text-center">
-                                    <svg width="200" height="200" viewBox="0 0 240 240">
-                                        <circle cx="120" cy="120" r="100" fill="#e7f1ff" />
-                                        <path d="M60 160 L90 120 L120 140 L150 80 L180 100" stroke="#0d6efd"
-                                            stroke-width="4" fill="none" stroke-linecap="round"
-                                            stroke-linejoin="round" />
-                                        <circle cx="60" cy="160" r="6" fill="#0d6efd" />
-                                        <circle cx="90" cy="120" r="6" fill="#0d6efd" />
-                                        <circle cx="120" cy="140" r="6" fill="#0d6efd" />
-                                        <circle cx="150" cy="80" r="6" fill="#0d6efd" />
-                                        <circle cx="180" cy="100" r="6" fill="#0d6efd" />
-                                        <path d="M180 100 L180 110" stroke="#0d6efd" stroke-width="3"
-                                            stroke-linecap="round" />
-                                        <path d="M185 105 L195 105" stroke="#0d6efd" stroke-width="3"
-                                            stroke-linecap="round" />
-                                    </svg>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Estadísticas rápidas -->
-                        <div class="row mb-5">
-                            <div class="col-md-3 mb-3">
-                                <div class="card stats-card border-0 shadow-sm">
-                                    <div class="card-body text-center">
-                                        <i class="bi bi-folder2-open display-4 text-primary mb-2"></i>
-                                        <h6 class="card-title mb-1">Archivos Cargados</h6>
-                                        <p class="fs-4 fw-bold text-primary">1,248</p>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-md-3 mb-3">
-                                <div class="card stats-card border-0 shadow-sm">
-                                    <div class="card-body text-center">
-                                        <i class="bi bi-graph-up display-4 text-success mb-2"></i>
-                                        <h6 class="card-title mb-1">Series Analizadas</h6>
-                                        <p class="fs-4 fw-bold text-success">3,567</p>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-md-3 mb-3">
-                                <div class="card stats-card border-0 shadow-sm">
-                                    <div class="card-body text-center">
-                                        <i class="bi bi-people display-4 text-info mb-2"></i>
-                                        <h6 class="card-title mb-1">Usuarios Activos</h6>
-                                        <p class="fs-4 fw-bold text-info">156</p>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-md-3 mb-3">
-                                <div class="card stats-card border-0 shadow-sm">
-                                    <div class="card-body text-center">
-                                        <i class="bi bi-file-earmark-bar-graph display-4 text-warning mb-2"></i>
-                                        <h6 class="card-title mb-1">Reportes Generados</h6>
-                                        <p class="fs-4 fw-bold text-warning">892</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Características del sistema -->
-                        <!-- <div class="row mb-5">
-                            <div class="col-12">
-                                <h2 class="text-center mb-4">Características Principales</h2>
-                            </div>
-                        </div> -->
-
-                        <!-- <div class="row mb-4">
-                            <div class="col-lg-4 mb-3">
-                                <div class="card feature-card border-0 shadow-sm h-100">
-                                    <div class="card-body p-4">
-                                        <div class="feature-icon mb-3">
-                                            <i class="bi bi-upload fs-1 text-primary"></i>
-                                        </div>
-                                        <h5 class="card-title mb-3">Carga de Archivos</h5>
-                                        <p class="card-text text-muted">
-                                            Importa archivos financieros (CSV, XLSX, PDF) y de operaciones (JSON, CSV)
-                                            con drag & drop.
-                                            También extrae datos directamente desde consultas SQL.
-                                        </p>
-                                        <ul class="list-unstyled text-muted small">
-                                            <li><i class="bi bi-check-circle-fill text-success me-2"></i>Drag & drop
-                                                intuitivo</li>
-                                            <li><i class="bi bi-check-circle-fill text-success me-2"></i>Múltiples
-                                                formatos</li>
-                                            <li><i class="bi bi-check-circle-fill text-success me-2"></i>Conexión SQL
-                                                directa</li>
-                                        </ul>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="col-lg-4 mb-3">
-                                <div class="card feature-card border-0 shadow-sm h-100">
-                                    <div class="card-body p-4">
-                                        <div class="feature-icon mb-3">
-                                            <i class="bi bi-graph-up fs-1 text-success"></i>
-                                        </div>
-                                        <h5 class="card-title mb-3">Series de Tiempo</h5>
-                                        <p class="card-text text-muted">
-                                            Analiza tendencias, patrones y comportamientos temporales con herramientas
-                                            avanzadas
-                                            de visualización y modelado estadístico.
-                                        </p>
-                                        <ul class="list-unstyled text-muted small">
-                                            <li><i class="bi bi-check-circle-fill text-success me-2"></i>Gráficos
-                                                interactivos</li>
-                                            <li><i class="bi bi-check-circle-fill text-success me-2"></i>Modelos
-                                                predictivos</li>
-                                            <li><i class="bi bi-check-circle-fill text-success me-2"></i>Análisis de
-                                                tendencias</li>
-                                        </ul>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="col-lg-4 mb-3">
-                                <div class="card feature-card border-0 shadow-sm h-100">
-                                    <div class="card-body p-4">
-                                        <div class="feature-icon mb-3">
-                                            <i class="bi bi-gear-wide-connected fs-1 text-info"></i>
-                                        </div>
-                                        <h5 class="card-title mb-3">Reglas de Negocio</h5>
-                                        <p class="card-text text-muted">
-                                            Define y aplica reglas de negocio personalizables para automatizar procesos
-                                            y validaciones específicas de tu organización.
-                                        </p>
-                                        <ul class="list-unstyled text-muted small">
-                                            <li><i class="bi bi-check-circle-fill text-success me-2"></i>Reglas
-                                                flexibles</li>
-                                            <li><i class="bi bi-check-circle-fill text-success me-2"></i>Automatización
-                                            </li>
-                                            <li><i class="bi bi-check-circle-fill text-success me-2"></i>Validaciones
-                                                inteligentes</li>
-                                        </ul>
-                                    </div>
-                                </div>
-                            </div>
-                        </div> -->
-
-                        <!-- <div class="row mb-5">
-                            <div class="col-lg-4 mb-3">
-                                <div class="card feature-card border-0 shadow-sm h-100">
-                                    <div class="card-body p-4">
-                                        <div class="feature-icon mb-3">
-                                            <i class="bi bi-pen fs-1 text-warning"></i>
-                                        </div>
-                                        <h5 class="card-title mb-3">Editor de Páginas</h5>
-                                        <p class="card-text text-muted">
-                                            Editor web integrado para crear y modificar páginas de informes, dashboards
-                                            y documentación del sistema.
-                                        </p>
-                                        <ul class="list-unstyled text-muted small">
-                                            <li><i class="bi bi-check-circle-fill text-success me-2"></i>Editor visual
-                                            </li>
-                                            <li><i class="bi bi-check-circle-fill text-success me-2"></i>Templates
-                                                predefinidos</li>
-                                            <li><i class="bi bi-check-circle-fill text-success me-2"></i>Exportación
-                                                flexible</li>
-                                        </ul>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="col-lg-4 mb-3">
-                                <div class="card feature-card border-0 shadow-sm h-100">
-                                    <div class="card-body p-4">
-                                        <div class="feature-icon mb-3">
-                                            <i class="bi bi-people fs-1 text-danger"></i>
-                                        </div>
-                                        <h5 class="card-title mb-3">Gestión de Usuarios</h5>
-                                        <p class="card-text text-muted">
-                                            Administración completa de usuarios y roles con permisos personalizables,
-                                            control de acceso y seguridad multinivel.
-                                        </p>
-                                        <ul class="list-unstyled text-muted small">
-                                            <li><i class="bi bi-check-circle-fill text-success me-2"></i>Roles y
-                                                permisos</li>
-                                            <li><i class="bi bi-check-circle-fill text-success me-2"></i>Seguridad
-                                                avanzada</li>
-                                            <li><i class="bi bi-check-circle-fill text-success me-2"></i>Multiusuario
-                                            </li>
-                                        </ul>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="col-lg-4 mb-3">
-                                <div class="card feature-card border-0 shadow-sm h-100">
-                                    <div class="card-body p-4">
-                                        <div class="feature-icon mb-3">
-                                            <i class="bi bi-file-earmark-bar-graph fs-1 text-primary"></i>
-                                        </div>
-                                        <h5 class="card-title mb-3">Reportes Automatizados</h5>
-                                        <p class="card-text text-muted">
-                                            Genera reportes personalizados en PDF, Excel, CSV o HTML con datos filtrados
-                                            por periodo, tipo y categoría.
-                                        </p>
-                                        <ul class="list-unstyled text-muted small">
-                                            <li><i class="bi bi-check-circle-fill text-success me-2"></i>Múltiples
-                                                formatos</li>
-                                            <li><i class="bi bi-check-circle-fill text-success me-2"></i>Filtros
-                                                avanzados</li>
-                                            <li><i class="bi bi-check-circle-fill text-success me-2"></i>Automatización
-                                            </li>
-                                        </ul>
-                                    </div>
-                                </div>
-                            </div>
-                        </div> -->
-
-                        <!-- Flujo de trabajo -->
-                        <!-- <div class="row mb-5">
-                            <div class="col-12">
-                                <h2 class="text-center mb-4">Flujo de Trabajo</h2>
-                            </div>
-                        </div> -->
-
-                        <!-- <div class="row justify-content-center mb-4">
-                            <div class="col-lg-10">
-                                <div class="card border-0 shadow-sm">
-                                    <div class="card-body p-4">
-                                        <div class="row text-center">
-                                            <div class="col-md-3 mb-3">
-                                                <div class="workflow-step mb-2">
-                                                    <div class="step-number">1</div>
-                                                    <i class="bi bi-upload fs-3 text-primary"></i>
-                                                    <h6 class="mt-2">Cargar Datos</h6>
-                                                    <p class="small text-muted">Importa archivos financieros y
-                                                        operativos</p>
-                                                </div>
-                                            </div>
-                                            <div class="col-md-1 d-flex align-items-center">
-                                                <i class="bi bi-chevron-right fs-4 text-muted"></i>
-                                            </div>
-                                            <div class="col-md-3 mb-3">
-                                                <div class="workflow-step mb-2">
-                                                    <div class="step-number">2</div>
-                                                    <i class="bi bi-gear-wide-connected fs-3 text-success"></i>
-                                                    <h6 class="mt-2">Aplicar Reglas</h6>
-                                                    <p class="small text-muted">Valida y procesa con reglas de negocio
-                                                    </p>
-                                                </div>
-                                            </div>
-                                            <div class="col-md-1 d-flex align-items-center">
-                                                <i class="bi bi-chevron-right fs-4 text-muted"></i>
-                                            </div>
-                                            <div class="col-md-3 mb-3">
-                                                <div class="workflow-step mb-2">
-                                                    <div class="step-number">3</div>
-                                                    <i class="bi bi-graph-up fs-3 text-info"></i>
-                                                    <h6 class="mt-2">Analizar</h6>
-                                                    <p class="small text-muted">Examina series de tiempo y tendencias
-                                                    </p>
-                                                </div>
-                                            </div>
-                                            <div class="col-md-1 d-flex align-items-center">
-                                                <i class="bi bi-chevron-right fs-4 text-muted"></i>
-                                            </div>
-                                            <div class="col-md-3 mb-3">
-                                                <div class="workflow-step mb-2">
-                                                    <div class="step-number">4</div>
-                                                    <i class="bi bi-file-earmark-bar-graph fs-3 text-warning"></i>
-                                                    <h6 class="mt-2">Generar Reportes</h6>
-                                                    <p class="small text-muted">Exporta resultados en tu formato</p>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div> -->
-
-                        <!-- Footer -->
-                        <div class="row mt-5 pt-4 border-top">
-                            <div class="col-12 text-center">
-                                <p class="text-muted small">
-                                    <!-- <i class="bi bi-shield-check me-2"></i>
-                                    Sistema de series de tiempo - CONSAR -->
-                                </p>
-                                <p class="text-muted small">
-                                    © 2026 Sistema de Análisis de Series de Tiempo. Todos los derechos reservados.
-                                </p>
-                            </div>
-                        </div>
-
-                    </div>
+                    <!-- ========== PÁGINA DE INICIO (DASHBOARD OPERATIVO) ========== -->
+                    <div id="home" class="app-view"><div class="siset-home">
+<div class="siset-home-hero mb-3"><div><div class="siset-home-kicker">SISET · CONSAR · Seguimiento estadístico</div><h2 class="mb-1 fw-bold">Estado del periodo procesado</h2><p class="mb-0">De la carga de información a la publicación de cuadros.</p></div><div class="siset-home-hero-actions"><label for="homePeriodo" class="form-label mb-1">Periodo de consulta</label><input id="homePeriodo" type="month" class="form-control"><button id="homeRefresh" type="button" class="btn btn-light"><i class="bi bi-arrow-clockwise me-1"></i>Actualizar</button></div></div>
+<div class="siset-home-intro mb-3"><div><span class="text-muted">Usuario</span><strong id="homeUsuario">—</strong></div><div><span class="text-muted">Último movimiento</span><strong id="homeUltima">—</strong></div><div><span class="text-muted">Periodo</span><strong id="homePeriodoTexto">—</strong></div></div>
+<div class="row g-3 mb-3"><div class="col-sm-6 col-xl-3"><div class="siset-home-kpi"><span class="siset-home-kpi-icon text-primary"><i class="bi bi-file-earmark-spreadsheet"></i></span><div class="text-muted small">Cargas por plantilla</div><strong id="homePlantillas">0</strong><small>Eventos confirmados del periodo</small></div></div><div class="col-sm-6 col-xl-3"><div class="siset-home-kpi"><span class="siset-home-kpi-icon text-info"><i class="bi bi-database"></i></span><div class="text-muted small">Cargas por consulta SQL</div><strong id="homeSQL">0</strong><small>Ejecuciones de carga confirmadas</small></div></div><div class="col-sm-6 col-xl-3"><div class="siset-home-kpi"><span class="siset-home-kpi-icon text-success"><i class="bi bi-grid-3x3-gap"></i></span><div class="text-muted small">Cuadros creados / actualizados</div><strong id="homeCuadrosMov">0 / 0</strong><small>Operaciones confirmadas del periodo</small></div></div><div class="col-sm-6 col-xl-3"><div class="siset-home-kpi"><span class="siset-home-kpi-icon text-primary"><i class="bi bi-globe"></i></span><div class="text-muted small">Publicaciones</div><strong id="homePublicados">0</strong><small>Eventos de publicación confirmados</small></div></div></div>
+<div class="row g-3 mb-3"><div class="col-xl-8"><div class="card siset-home-panel h-100"><div class="card-header d-flex justify-content-between flex-wrap gap-2"><h5 class="mb-0">Resumen por proceso</h5><span class="small text-muted">Operaciones registradas en bitácora</span></div><div class="card-body p-0"><div class="table-responsive"><table class="table table-hover align-middle mb-0"><thead><tr><th>Proceso</th><th class="text-center">Confirmados</th><th class="text-center">Advertencias</th><th class="text-center">Errores</th><th class="text-center">Sin confirmar</th></tr></thead><tbody id="homeResumenBody"></tbody></table></div><div class="siset-home-footnote px-3 py-2" id="homeResumenNota"></div></div></div></div><div class="col-xl-4"><div class="card siset-home-panel h-100"><div class="card-header"><h5 class="mb-0">Atención requerida</h5></div><div class="card-body"><div class="d-flex justify-content-between align-items-center mb-2"><span>Errores del periodo</span><strong class="text-danger fs-4" id="homeErrores">0</strong></div><div class="d-flex justify-content-between align-items-center mb-3"><span>Advertencias</span><strong class="text-warning fs-4" id="homeAdvertencias">0</strong></div><p class="small text-muted" id="homeEstadoMensaje">Sin registros para el periodo.</p><hr><h6 class="small fw-bold">Accesos rápidos</h6><div class="d-flex flex-wrap gap-2"><button class="btn btn-outline-primary btn-sm" type="button" data-home-view="panel-web">Carga de archivos</button><button class="btn btn-outline-primary btn-sm" type="button" data-home-view="tables">Crear cuadros</button><button class="btn btn-outline-primary btn-sm" type="button" data-home-view="tables-update">Actualizar cuadros</button><button class="btn btn-outline-primary btn-sm" type="button" data-home-view="publish">Publicación</button><button class="btn btn-outline-primary btn-sm" type="button" data-home-view="bitacora">Bitácora</button></div></div></div></div></div>
+<div class="card siset-home-panel"><div class="card-header d-flex justify-content-between flex-wrap gap-2"><h5 class="mb-0">Últimos movimientos del periodo</h5><span class="small text-muted" id="homeActividadCount"></span></div><div class="card-body p-0"><div class="table-responsive"><table class="table table-hover align-middle mb-0"><thead><tr><th>Fecha y hora</th><th>Proceso</th><th>Evento / detalle</th><th>Usuario</th><th>Estatus</th></tr></thead><tbody id="homeActividadBody"></tbody></table></div><div id="homeActividadEmpty" class="text-center text-muted py-4 d-none">No hay movimientos operativos registrados para el periodo.</div></div></div><p class="siset-home-disclaimer mt-3">Los indicadores se calculan únicamente con eventos locales identificables. Las operaciones no registradas no se contabilizan; el prototipo no refleja cifras oficiales de producción.</p>
+</div></div>
                     <!-- ========== FIN HOME ========== -->
 
                     <!-- Carga de archivos -->
@@ -2252,49 +1947,26 @@
                         </div>
                     </div>
 
-                    <!-- Bitácora Interna -->
+                    <!-- Bitácora Interna: tablero de auditoría del prototipo -->
                     <div id="bitacora" class="app-view d-none">
-                        <div class="card p-3">
-                            <div class="d-flex justify-content-between align-items-center mb-3">
-                                <h5 class="mb-0">Bitácora Interna</h5>
-                                <!-- <button class="btn btn-outline-primary" id="btnLimpiarBitacora">
-                                    <i class="bi bi-trash me-2"></i> Limpiar
-                                </button> -->
-                            </div>
-
-                            <div class="row mb-3">
-                                <!-- <div class="col-md-4">
-                                    <label class="form-label">Tipo de evento</label>
-                                    <select class="form-select" id="tipoEvento">
-                                        <option value="">Todos</option>
-                                        <option value="info">Información</option>
-                                        <option value="success">Éxito</option>
-                                        <option value="warning">Advertencia</option>
-                                        <option value="error">Error</option>
-                                    </select>
-                                </div> -->
-                                <div class="col-md-4">
-                                    <!-- <label class="form-label">Usuario</label>
-                                    <select class="form-select" id="usuarioEvento">
-                                        <option value="">Todos</option> -->
-                                    <!-- Se llena dinámicamente -->
-                                    <!-- </select> -->
-                                </div>
-                                <div class="col-md-4 d-flex align-items-end">
-                                    <!-- <button class="btn btn-primary w-100" id="btnFiltrarBitacora">
-                                        <i class="bi bi-filter me-2"></i> Filtrar
-                                    </button> -->
-                                </div>
-                            </div>
-
-                            <!-- <div class="bitacora-container" style="max-height: 500px; overflow-y: auto;">
-                                <div id="listaBitacora" class="list-group"> -->
-                            <!-- Se llena dinámicamente -->
-                            <!-- </div>
-                            </div> -->
+                      <section class="audit-toolbar card border-0 shadow-sm mb-3">
+                        <div class="card-body d-flex justify-content-between align-items-center flex-wrap gap-3">
+                          <div class="audit-toolbar-heading">
+                            <div class="small text-uppercase text-muted fw-semibold mb-1">Seguimiento de actividad · SISET</div>
+                            <h4 class="mb-1">Bitácora interna</h4>
+                            <p class="mb-0 text-muted small">Consulta las acciones registradas y conoce la última actividad del sistema.</p>
+                          </div>
+                          <div class="audit-toolbar-actions d-flex flex-wrap gap-2">
+                            <button type="button" class="btn btn-outline-primary" id="auditExport"><i class="bi bi-download me-1"></i> Exportar CSV</button>
+                            <button type="button" class="btn btn-primary" id="auditRefresh"><i class="bi bi-arrow-clockwise me-1"></i> Actualizar</button>
+                          </div>
                         </div>
+                      </section>
+                      <div class="row g-3 mb-3"><div class="col-md-4"><div class="card audit-kpi p-3"><span class="text-muted small">Última actividad</span><strong id="auditLastAction" class="mt-1">Sin registros</strong><small class="text-muted" id="auditLastMeta">—</small></div></div><div class="col-md-4"><div class="card audit-kpi p-3"><span class="text-muted small">Eventos registrados</span><strong class="audit-big" id="auditTotal">0</strong><small class="text-muted">Conservados en este navegador</small></div></div><div class="col-md-4"><div class="card audit-kpi p-3"><span class="text-muted small">Eventos de hoy</span><strong class="audit-big" id="auditToday">0</strong><small class="text-muted">Según fecha local del equipo</small></div></div></div>
+                      <div class="card p-3 mb-3"><div class="row g-2 align-items-end"><div class="col-lg-4"><label class="form-label small fw-semibold" for="auditSearch">Buscar actividad</label><input id="auditSearch" class="form-control" placeholder="Acción, módulo, usuario o detalle"></div><div class="col-md-3 col-lg-2"><label class="form-label small fw-semibold" for="auditModule">Módulo</label><select id="auditModule" class="form-select"><option value="">Todos</option></select></div><div class="col-md-3 col-lg-2"><label class="form-label small fw-semibold" for="auditType">Resultado</label><select id="auditType" class="form-select"><option value="">Todos</option><option value="success">Éxito</option><option value="info">Información</option><option value="warning">Advertencia</option><option value="error">Error</option></select></div><div class="col-md-3 col-lg-2"><label class="form-label small fw-semibold" for="auditDate">Fecha</label><input type="date" id="auditDate" class="form-control"></div><div class="col-md-3 col-lg-2"><button id="auditClearFilters" class="btn btn-outline-secondary w-100">Limpiar filtros</button></div></div></div>
+                      <div class="card overflow-hidden"><div class="d-flex justify-content-between align-items-center px-3 pt-3 pb-2"><div><h6 class="mb-0">Historial de actividad</h6><small class="text-muted" id="auditCount">0 resultados</small></div><span class="badge text-bg-light">Más recientes primero</span></div><div class="table-responsive"><table class="table table-hover align-middle mb-0 audit-table"><thead class="table-light"><tr><th>Fecha y hora</th><th>Usuario</th><th>Módulo</th><th>Acción</th><th>Resultado</th><th>Detalle</th></tr></thead><tbody id="auditRows"></tbody></table></div><div id="auditEmpty" class="p-4 text-center text-muted d-none">No hay actividades que coincidan con los filtros.</div><div class="d-flex justify-content-between align-items-center px-3 py-2 border-top"><small class="text-muted" id="auditPageText"></small><div class="d-flex gap-2"><button class="btn btn-sm btn-outline-primary" id="auditPrev">Anterior</button><button class="btn btn-sm btn-outline-primary" id="auditNext">Siguiente</button></div></div></div>
+                      <p class="small text-muted mt-3">Prototipo: la bitácora se conserva en localStorage del navegador. Para una auditoría institucional se requiere persistencia centralizada, identidad autenticada y registro desde el servidor. No se registran contraseñas ni valores de campos.</p>
                     </div>
-
 
                     <!-- Series de tiempo -->
                     <!-- <div id="timeseries" class="app-view d-none">
@@ -2458,83 +2130,41 @@
                         </div>
                     </div>
 
-                    <!-- Reportes -->
+                    <!-- Consulta y generación de reportes -->
                     <div id="reports" class="app-view d-none">
-                        <div class="card p-3">
-                            <div class="d-flex justify-content-between align-items-center mb-3">
-                                <h5 class="mb-0">Consulta y generacion e reportes</h5>
-                                <!-- <button class="btn btn-primary" id="btnNuevoReporte">
-                                    <i class="bi bi-plus-circle me-2"></i> Nuevo reporte
-                                </button> -->
-                            </div>
-
-                            <!-- Filtros de reporte -->
-                            <div class="row mb-3">
-                                <!-- <div class="col-md-3">
-                                    <label class="form-label">Tipo de reporte</label>
-                                    <select class="form-select" id="tipoReporte">
-                                        <option value="">Seleccione...</option>
-                                        <option value="usuarios">Reporte de Usuarios</option>
-                                        <option value="series">Series de Tiempo</option>
-                                        <option value="archivos">Carga de Archivos</option>
-                                        <option value="roles">Roles y Permisos</option>
-                                        <option value="personalizado">Personalizado</option>
-                                    </select>
-                                </div> -->
-
-                                <!-- <div class="col-md-3">
-                                    <label class="form-label">Periodo</label>
-                                    <select class="form-select" id="periodoReporte">
-                                        <option value="ultimos_7_dias">Últimos 7 días</option>
-                                        <option value="ultimos_30_dias">Últimos 30 días</option>
-                                        <option value="este_mes">Este mes</option>
-                                        <option value="ultimo_mes">Mes anterior</option>
-                                        <option value="personalizado">Personalizado</option>
-                                    </select>
-                                </div> -->
-
-                                <!-- <div class="col-md-3">
-                                    <label class="form-label">Formato</label>
-                                    <select class="form-select" id="formatoReporte">
-                                        <option value="pdf">PDF</option>
-                                        <option value="excel">Excel</option>
-                                        <option value="csv">CSV</option>
-                                        <option value="html">HTML</option>
-                                    </select>
-                                </div> -->
-
-                                <!-- <div class="col-md-3 d-flex align-items-end">
-                                    <button class="btn btn-primary w-100" id="btnGenerarReporte">
-                                        <i class="bi bi-download me-2"></i> Generar
-                                    </button>
-                                </div> -->
-
-                            </div>
-
-                            <!-- Lista de reportes recientes -->
-                            <!-- <h6 class="mb-3 mt-4">Reportes recientes</h6> -->
-                            <!-- <div class="table-responsive">
-                                <table class="table table-hover align-middle">
-                                    <thead class="table-light">
-                                        <tr>
-                                            <th>Nombre</th>
-                                            <th>Tipo</th>
-                                            <th>Fecha</th>
-                                            <th>Formato</th>
-                                            <th class="text-end">Acciones</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody id="tablaReportes"> -->
-                            <!-- Se llena con JS -->
-                            <!-- </tbody>
-                                </table>
-                            </div> -->
+                      <div class="card border-0 shadow-sm p-4 reportes-panel">
+                        <div class="d-flex align-items-center gap-3 mb-4">
+                          <div class="reportes-icon"><i class="bi bi-file-earmark-bar-graph"></i></div>
+                          <div><h4 class="mb-1">Consulta y generación de reportes</h4><p class="text-muted mb-0">Selecciona los criterios para consultar y generar un reporte de información del SISET.</p></div>
                         </div>
+                        <form id="formConsultaReportes" novalidate>
+                          <div class="row g-4">
+                            <div class="col-md-6"><label for="repTipo" class="form-label fw-semibold">Tipo de información</label><select id="repTipo" class="form-select"><option value="Todos">Todos</option><option value="Cuadros y series">Cuadros y series</option><option value="Carga de archivos">Carga de archivos</option><option value="Consultas SQL">Consultas SQL</option><option value="Publicaciones">Publicaciones</option></select></div>
+                            <div class="col-md-6"><label for="repSector" class="form-label fw-semibold">Sector</label><select id="repSector" class="form-select"><option value="Todos">Todos</option><option value="Público">Público</option><option value="Estadísticas">Estadísticas</option><option value="Operaciones">Operaciones</option><option value="Informática">Informática</option></select></div>
+                            <div class="col-md-6"><label for="repFechaInicio" class="form-label fw-semibold">Fecha inicial</label><input id="repFechaInicio" type="date" class="form-control"></div>
+                            <div class="col-md-6"><label for="repFechaFin" class="form-label fw-semibold">Fecha final</label><input id="repFechaFin" type="date" class="form-control"></div>
+                            <div class="col-md-6"><label for="repUsuarios" class="form-label fw-semibold">Usuarios</label><select id="repUsuarios" class="form-select" aria-describedby="repUsuariosAyuda"><option value="Todos">Todos</option><option value="admin">admin</option><option value="juan.perez">juan.perez</option><option value="ana.lopez">ana.lopez</option><option value="Roberto Flores">Roberto Flores (demostración)</option></select><div id="repUsuariosAyuda" class="form-text">Selecciona un usuario o Todos.</div></div>
+                          </div>
+                          <div id="repMensaje" class="mt-3" role="status" aria-live="polite"></div>
+                          <div class="d-flex justify-content-end gap-2 mt-4 pt-3 border-top"><button type="button" id="repCancelar" class="btn btn-outline-secondary"><i class="bi bi-x-circle me-1"></i> Cancelar</button><button type="submit" class="btn btn-primary"><i class="bi bi-file-earmark-text me-1"></i> Reporte</button></div>
+                        </form>
+                        
+                      </div>
                     </div>
 
                 </div>
             </div>
         </section>
+
+
+        <!-- Reporte de eventos de carga y actualización -->
+        <div class="modal fade" id="repModal" tabindex="-1" aria-labelledby="repModalTitulo" aria-hidden="true">
+          <div class="modal-dialog modal-xl modal-dialog-scrollable"><div class="modal-content">
+            <div class="modal-header"><h5 class="modal-title" id="repModalTitulo"><i class="bi bi-journal-text me-2"></i>Reporte de actividades de carga y actualización</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
+            <div class="modal-body"><div id="repResultado" aria-live="polite"></div></div>
+            <div class="modal-footer"><button type="button" class="btn btn-success" id="repExportarExcel"><i class="bi bi-file-earmark-excel me-1"></i>Exportar a Excel</button><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cerrar</button></div>
+          </div></div>
+        </div>
 
         <!-- Modales -->
         <!-- Modal Usuario -->
@@ -2672,6 +2302,10 @@
     <script src="js/modules/catalogos.js"></script>
     <script src="js/modules/series-tiempo.js"></script>
     <script src="js/modules/editor-web.js"></script>
+    <link rel="stylesheet" href="css/modules/bitacora-interna.css">
+    <script src="js/modules/bitacora-interna.js"></script>
+    <script src="js/modules/reportes.js"></script>
+    <script src="js/modules/home-dashboard.js"></script>
 
 
     <!-- Modales globales del módulo Panel Web: fuera de .app-view para que Bootstrap pueda mostrarlos -->

@@ -460,6 +460,7 @@ function actualizarSelectUsuario(){
 }
 
 function registrarEvento(tipo, usuario, evento){
+  window.SISETBitacora?.registrar?.('Sistema', String(evento), '', tipo);
   bitacora.push({ id: Date.now(), tipo, usuario, evento, fecha: new Date().toLocaleString('es-MX') });
   renderizarBitacora();
 }

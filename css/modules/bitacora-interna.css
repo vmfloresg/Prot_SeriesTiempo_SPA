@@ -1,0 +1,6 @@
+.audit-hero{background:linear-gradient(115deg,#17365d,#3267a6);color:white;padding:22px;border-radius:14px}.audit-kpi{min-height:115px;border:1px solid #e2e8f0;border-radius:12px}.audit-kpi strong{font-size:1rem}.audit-kpi .audit-big{font-size:2rem;color:#17365d}.audit-table th{font-size:.8rem;white-space:nowrap}.audit-table td{font-size:.85rem}.audit-table td:last-child{max-width:320px;overflow-wrap:anywhere}.audit-result{font-weight:600}.audit-hero .btn{white-space:nowrap}@media(max-width:768px){.audit-hero{padding:16px}}
+/* Cintilla homologada con los módulos SISET: tarjeta clara y acciones estándar. */
+.audit-toolbar{border-left:4px solid #3267a6!important;border-radius:12px}
+.audit-toolbar-heading h4{color:#17365d;font-weight:700}
+.audit-toolbar-actions .btn{min-width:140px;white-space:nowrap}
+@media(max-width:575px){.audit-toolbar-actions{width:100%}.audit-toolbar-actions .btn{flex:1 1 auto}}

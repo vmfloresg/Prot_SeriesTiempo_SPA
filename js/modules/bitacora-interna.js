@@ -1,0 +1,29 @@
+/* SISET - Bitácora interna. Prototipo local, sin captura de credenciales. */
+(()=>{'use strict';
+const KEY='siset_auditoria_v1', LIMIT=1500, PAGE=12;
+const names={home:'Inicio','panel-web':'Carga de archivos',tables:'Cuadros y Series', 'tables-update':'Cuadros y Series','sql-create':'Consultas SQL','sql-update':'Consultas SQL',publish:'Publicación de cuadros',editor:'Editor de páginas web',reports:'Reportes',users:'Usuarios y roles',bitacora:'Bitácora interna'};
+let records=[],page=1,current='Inicio';
+const $=id=>document.getElementById(id);
+function load(){try{const v=JSON.parse(localStorage.getItem(KEY)||'[]');records=Array.isArray(v)?v:[]}catch{records=[]}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(records.slice(0,LIMIT)))}catch(e){console.warn('Sin espacio para bitácora local',e)}}
+function actor(){try{if(typeof getCurrentUser==='function')return String(getCurrentUser()||'Usuario')}catch{}return 'Usuario de sesión'}
+function record(module,action,detail='',type='info'){
+ const e={id:Date.now()+'-'+Math.random().toString(36).slice(2,8),timestamp:new Date().toISOString(),usuario:actor(),modulo:String(module||current).slice(0,80),accion:String(action).slice(0,140),detalle:String(detail).slice(0,260),tipo:type};records.unshift(e);if(records.length>LIMIT)records.length=LIMIT;save();render();return e;
+}
+window.SISETBitacora={registrar:record, listar:()=>records.slice(), actualizar:()=>render()};
+function txt(el,v){if(el)el.textContent=v}
+function date(e){return new Date(e.timestamp).toLocaleString('es-MX',{dateStyle:'short',timeStyle:'medium'})}
+function filtered(){const q=($('auditSearch')?.value||'').toLowerCase(),m=$('auditModule')?.value||'',t=$('auditType')?.value||'',d=$('auditDate')?.value||'';return records.filter(e=>(!m||e.modulo===m)&&(!t||e.tipo===t)&&(!d||e.timestamp.slice(0,10)===d)&&(!q||[e.usuario,e.modulo,e.accion,e.detalle].join(' ').toLowerCase().includes(q)))}
+function render(){if(!$('auditRows'))return;const last=records[0];txt($('auditLastAction'),last?last.accion:'Sin registros');txt($('auditLastMeta'),last?`${date(last)} · ${last.usuario} · ${last.modulo}`:'—');txt($('auditTotal'),records.length);const today=new Date().toLocaleDateString('en-CA');txt($('auditToday'),records.filter(e=>new Date(e.timestamp).toLocaleDateString('en-CA')===today).length);
+ const select=$('auditModule'),old=select.value,mods=[...new Set(records.map(e=>e.modulo))].sort();select.replaceChildren(new Option('Todos',''),...mods.map(m=>new Option(m,m)));select.value=old;
+ const a=filtered();page=Math.max(1,Math.min(page,Math.ceil(a.length/PAGE)||1));txt($('auditCount'),`${a.length} resultado(s)`);txt($('auditPageText'),`Página ${page} de ${Math.ceil(a.length/PAGE)||1}`);$('auditPrev').disabled=page===1;$('auditNext').disabled=page*PAGE>=a.length;$('auditEmpty').classList.toggle('d-none',a.length>0);const body=$('auditRows');body.replaceChildren();for(const e of a.slice((page-1)*PAGE,page*PAGE)){const tr=document.createElement('tr');const labels={success:'Éxito',info:'Información',warning:'Advertencia',error:'Error'};for(const v of [date(e),e.usuario,e.modulo,e.accion,labels[e.tipo]||e.tipo,e.detalle]){const td=document.createElement('td');td.textContent=v;tr.appendChild(td)}body.appendChild(tr)}}
+function exportCSV(){const a=filtered(),fields=['timestamp','usuario','modulo','accion','tipo','detalle'],csv='\ufeff'+fields.join(',')+'\r\n'+a.map(e=>fields.map(k=>'"'+String(e[k]||'').replace(/"/g,'""')+'"').join(',')).join('\r\n');const u=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})),link=document.createElement('a');link.href=u;link.download='SISET_Bitacora_'+new Date().toISOString().slice(0,10)+'.csv';link.click();setTimeout(()=>URL.revokeObjectURL(u),1000);record('Bitácora interna','Exportar historial',`${a.length} registros exportados`,'success')}
+function wire(){load();
+ // Registro de navegación y acciones de negocio de alto nivel; se ignoran escritura y contraseñas.
+ document.addEventListener('click',ev=>{const nav=ev.target.closest('[data-view]');if(nav){const id=nav.getAttribute('data-view');current=names[id]||(id?.startsWith('catalogo-')?'Catálogos':id||'Sistema');if(id!=='bitacora')record(current,'Abrir pantalla',(nav.textContent||'').trim().slice(0,100));return}
+ const btn=ev.target.closest('button');if(!btn||btn.closest('#bitacora')||btn.closest('#login-screen'))return;const label=(btn.innerText||btn.getAttribute('aria-label')||btn.title||'').trim().replace(/\s+/g,' ').slice(0,100);if(!label)return;
+ const relevant=/guardar|actualizar|crear|nuevo|agregar|eliminar|deshabilitar|habilitar|publicar|ejecutar|precarga|cargar|importar|exportar|descargar|generar|conectar|probar|limpiar|quitar|guardar cambios/i.test(label);if(relevant)record(current,'Acción solicitada: '+label,'Acción iniciada desde la interfaz; no implica confirmación de éxito.','info')},true);
+ document.querySelectorAll('#auditSearch,#auditModule,#auditType,#auditDate').forEach(el=>el.addEventListener(el.tagName==='INPUT'?'input':'change',()=>{page=1;render()}));$('auditClearFilters')?.addEventListener('click',()=>{for(const id of ['auditSearch','auditModule','auditType','auditDate'])$(id).value='';page=1;render()});$('auditRefresh')?.addEventListener('click',render);$('auditExport')?.addEventListener('click',exportCSV);$('auditPrev')?.addEventListener('click',()=>{page--;render()});$('auditNext')?.addEventListener('click',()=>{page++;render()});
+ if(!records.length)record('Sistema','Bitácora inicializada','Comienza el seguimiento local de actividad.','success');render();}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',wire);else wire();
+})();
