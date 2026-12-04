@@ -739,7 +739,8 @@ function showView(view){
     'panel-web':'Carga de archivos',
     publish:'Publicación de cuadros',
     editor:'Editor de páginas web',
-    reports:'Consulta y generación de reportes',
+    reports:'Consulta y generación de reportes - Reportes',
+    'consultar-cuadros':'Consulta y generación de reportes - Consultar cuadros',
     users:'Administración de usuarios y roles',
     bitacora:'Bitácora Interna'
   };

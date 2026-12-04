@@ -154,9 +154,8 @@
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="#" data-view="reports">
-                                <i class="bi bi-file-earmark-bar-graph me-2"></i> Consulta y generación de reportes
-                            </a>
+                            <button type="button" class="nav-link w-100 text-start d-flex align-items-center justify-content-between" aria-expanded="false" onclick="this.setAttribute('aria-expanded', String(this.nextElementSibling.classList.toggle('d-none') === false))"><span><i class="bi bi-file-earmark-bar-graph me-2"></i> Consulta y generación de reportes</span><i class="bi bi-chevron-down"></i></button>
+<ul class="nav flex-column sidebar-submenu d-none"><li class="nav-item"><a class="nav-link" href="#" data-view="reports"><i class="bi bi-file-text me-2"></i> Reportes</a></li><li class="nav-item"><a class="nav-link" href="#" data-view="consultar-cuadros"><i class="bi bi-table me-2"></i> Consultar cuadros</a></li></ul>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link" href="#" data-view="users">
@@ -1901,51 +1900,14 @@
 
                     <!-- Publicación de cuadros -->
                     <div id="publish" class="app-view d-none">
-                        <div class="card p-3">
-                            <h5 class="mb-3">Publicación de cuadros</h5>
+<div class="card border-0 shadow-sm p-4 reportes-panel">
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2"><div><h4>Publicación de cuadros</h4><p class="text-muted">Selecciona cuadros y sus series para CONSAR / Estadística.</p></div><button id="pubRefresh" class="btn btn-outline-primary" type="button">Actualizar listado</button></div>
 
-                            <div class="row mb-3">
-                                <div class="col-md-6">
-                                    <!-- <label class="form-label">Seleccionar cuadro</label> -->
-                                    <!-- <select class="form-select" id="cuadroPublicar">
-                                        <option value="">Seleccione cuadro...</option> -->
-                                    <!-- Se llena dinámicamente -->
-                                    <!-- </select> -->
-                                </div>
-                                <!-- <div class="col-md-3">
-                                    <label class="form-label">Permisos</label>
-                                    <select class="form-select" id="permisoPublicar">
-                                        <option value="publico">Público</option>
-                                        <option value="interno">Solo interno</option>
-                                        <option value="privado">Privado</option>
-                                    </select>
-                                </div> -->
-                                <!-- <div class="col-md-3 d-flex align-items-end">
-                                    <button class="btn btn-success w-100" id="btnPublicarCuadro">
-                                        <i class="bi bi-share me-2"></i> Publicar
-                                    </button>
-                                </div> -->
-                            </div>
-
-                            <!-- <h6 class="mb-3 mt-4">Cuadros publicados</h6> -->
-                            <!-- <div class="table-responsive">
-                                <table class="table table-hover align-middle">
-                                    <thead class="table-light">
-                                        <tr>
-                                            <th>Cuadro</th>
-                                            <th>Permisos</th>
-                                            <th>Fecha publicación</th>
-                                            <th>Vistas</th>
-                                            <th class="text-end">Acciones</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody id="tablaPublicados"> -->
-                            <!-- Se llena con JS -->
-                            <!-- </tbody>
-                                </table>
-                            </div> -->
-                        </div>
-                    </div>
+<div class="row g-3"><div class="col-lg-8"><div class="row g-2 mb-3"><div class="col-md-6"><label for="pubSearch" class="form-label">Buscar clave, título o serie</label><input id="pubSearch" class="form-control" placeholder="Ej. CS-0001 o Recursos"></div><div class="col-md-3"><label for="pubType" class="form-label">Operación</label><select id="pubType" class="form-select"><option value="">Todas</option><option>Creación</option><option>Actualización</option></select></div><div class="col-md-3"><label for="pubPeriod" class="form-label">Periodo de proceso</label><input id="pubPeriod" type="month" class="form-control"></div></div>
+<div class="d-flex justify-content-between align-items-center mb-2"><span id="pubCount" class="small text-muted"></span><button id="pubPageAdd" class="btn btn-sm btn-outline-primary" type="button">Seleccionar página</button></div>
+<div class="table-responsive"><table class="table table-hover align-middle"><thead class="table-light"><tr><th>Selección</th><th>Clave / título</th><th>Operación / fecha</th><th>Estatus</th></tr></thead><tbody id="pubRows"></tbody></table></div><div class="d-flex justify-content-between align-items-center"><button id="pubPrev" class="btn btn-outline-primary btn-sm">Anterior</button><span id="pubPage"></span><button id="pubNext" class="btn btn-outline-primary btn-sm">Siguiente</button></div></div>
+<div class="col-lg-4"><div class="card p-3 h-100"><h6>Cuadros seleccionados (<span id="pubSelectedCount">0</span>)</h6><p class="small text-muted">Se publicará el cuadro completo con todas sus series.</p><div id="pubSelected" style="max-height:340px;overflow:auto"></div><div class="d-flex gap-2 mt-3"><button id="pubClear" class="btn btn-outline-secondary">Limpiar</button><button id="pubGo" class="btn btn-success flex-grow-1"><i class="bi bi-globe me-1"></i>Publicar</button></div><div id="pubMessage" role="status" class="small mt-2"></div></div></div></div>
+<hr><div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2"><h5 class="mb-0">Historial de publicación</h5><button id="pubReset" type="button" class="btn btn-outline-secondary btn-sm">Restablecer publicaciones</button></div><div class="table-responsive" style="max-height:300px"><table class="table table-sm align-middle"><thead class="table-light"><tr><th>Clave</th><th>Cuadro</th><th>Series</th><th>Fecha</th><th>Estatus</th></tr></thead><tbody id="pubHistory"></tbody></table></div></div></div>
 
                     <!-- Bitácora Interna: tablero de auditoría del prototipo -->
                     <div id="bitacora" class="app-view d-none">
@@ -2130,6 +2092,7 @@
                         </div>
                     </div>
 
+                    <div id="consultar-cuadros" class="app-view d-none"><div class="card border-0 shadow-sm p-4 reportes-panel"><h4>Consultar cuadros</h4><p class="text-muted">Selecciona uno o varios cuadros estadísticos. Catálogo demostrativo.</p><div class="row g-3"><div class="col-lg-8"><label for="ccBuscar" class="form-label fw-semibold">Buscar por clave o título</label><input id="ccBuscar" class="form-control mb-2" placeholder="Ej. CE360 o Inversiones"><div class="d-flex flex-wrap align-items-center gap-2 mb-2"><span id="ccCount" class="small text-muted me-auto"></span><label for="ccSize" class="small">Por página</label><select id="ccSize" class="form-select form-select-sm w-auto" disabled><option selected>10</option></select><button id="ccAddPage" class="btn btn-sm btn-outline-primary">Seleccionar página</button></div><div class="table-responsive"><table class="table table-sm table-hover align-middle cc-catalog"><thead><tr><th>Seleccionar</th><th>Clave</th><th>Título</th></tr></thead><tbody id="ccOpciones"></tbody></table></div><div class="d-flex align-items-center justify-content-between"><button id="ccPrev" class="btn btn-sm btn-outline-primary">Anterior</button><span id="ccPage" class="small"></span><button id="ccNext" class="btn btn-sm btn-outline-primary">Siguiente</button></div></div><div class="col-lg-4"><div class="border rounded p-3 cc-selection"><h6>Cuadros seleccionados <span id="ccSelectedCount" class="badge bg-primary">0</span></h6><button id="ccRemoveAll" class="btn btn-sm btn-outline-secondary mb-2">Quitar todos</button><div id="ccSelected" class="cc-selected-list"></div></div></div></div><div id="ccMensaje" class="small text-muted mt-2" role="status"></div><div class="d-flex justify-content-end gap-2 mt-3"><button id="ccLimpiar" class="btn btn-outline-secondary">Limpiar</button><button id="ccConsultar" class="btn btn-primary">Consultar</button></div></div></div>
                     <!-- Consulta y generación de reportes -->
                     <div id="reports" class="app-view d-none">
                       <div class="card border-0 shadow-sm p-4 reportes-panel">
@@ -2305,6 +2268,7 @@
     <link rel="stylesheet" href="css/modules/bitacora-interna.css">
     <script src="js/modules/bitacora-interna.js"></script>
     <script src="js/modules/reportes.js"></script>
+
     <script src="js/modules/home-dashboard.js"></script>
 
 
@@ -2821,6 +2785,9 @@
   </div>
 </div>
 
+<div class="modal fade" id="ccResultados" tabindex="-1" aria-labelledby="ccModalTitulo" aria-hidden="true"><div class="modal-dialog modal-xl modal-dialog-scrollable modal-dialog-centered modal-fullscreen-lg-down"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="ccModalTitulo">Resultados de la consulta</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div><div class="modal-body"><div class="d-flex flex-wrap align-items-center gap-2 mb-3"><label for="ccTabs" class="fw-semibold">Cuadro consultado</label><select id="ccTabs" class="form-select w-auto"></select><span id="ccResultCount" class="small text-muted"></span></div><div id="ccGrid"></div></div><div class="modal-footer"><button type="button" id="ccExcel" class="btn btn-success"><i class="bi bi-file-earmark-excel me-1"></i> Exportar a Excel</button><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button></div></div></div></div>
+<script src="js/modules/consultar-cuadros.js"></script>
+<script src="js/modules/publicacion-cuadros.js"></script>
 </body>
 
 </html>

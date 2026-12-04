@@ -3288,6 +3288,10 @@ function ts_crudGuardar() {
     const index = registros.findIndex(r => r.id === registro.id);
     const esEdicion = index >= 0;
 
+    registro.habilitado = esEdicion ? registros[index].habilitado !== false : true;
+    registro.publicacionFecha = registro.actualizadoEn;
+    registro.publicacionOperacion = esEdicion ? "Actualización" : "Creación";
+    registro.publicacionRevision = registro.actualizadoEn;
     if (esEdicion) registros[index] = registro;
     else registros.push(registro);
 

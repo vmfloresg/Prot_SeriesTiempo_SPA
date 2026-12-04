@@ -23,3 +23,8 @@
 #repModal .rep-status-error{color:#991b1b;background:#fee2e2;border-color:#fca5a5}
 #repModal .rep-status-warning{color:#92400e;background:#fef3c7;border-color:#fcd34d}
 #repModal .rep-status-pending{color:#475569;background:#f1f5f9;border-color:#cbd5e1}
+.cc-band{background:#345b85;color:white;padding:10px 14px;border-radius:2px}.cc-table{font-size:.85rem;white-space:nowrap}.cc-table thead th{background:#345b85;color:white;text-align:center;vertical-align:middle}.cc-table td:nth-child(2){min-width:210px}
+#consultar-cuadros .cc-catalog thead th{background:#345b85;color:white;font-weight:600}#consultar-cuadros .cc-catalog td:first-child,#consultar-cuadros .cc-catalog th:first-child{text-align:center;width:100px}#consultar-cuadros .cc-selection{background:#f8faff;border-color:#dbe5f3!important}#consultar-cuadros .cc-selected-list{max-height:340px;overflow:auto;font-size:.9rem}#consultar-cuadros .cc-catalog td:nth-child(2){white-space:nowrap;font-weight:600}
+
+#ccResultados .modal-dialog{max-width:min(1400px,96vw)}#ccResultados .modal-header{background:#f5f8fd}#ccResultados .modal-body{min-width:0}#ccResultados .cc-table{min-width:950px}
+@media(max-width:991.98px){#ccResultados .modal-dialog{max-width:100%}}
